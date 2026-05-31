@@ -1,0 +1,16 @@
+explore_node:
+  ros__parameters:
+    # 机器人基础坐标系，与你 cartographer/nav2 保持一致
+    robot_base_frame: "base_link" 
+    # 订阅的地图话题，建议直接用 slam 发布的 /map，如果有问题可以换成 /global_costmap/costmap
+    costmap_topic: "/map"
+    # 是否开启可视化（在 RViz 显示正在探索的边界）
+    visualize: true
+    # 探索逻辑参数
+    planner_frequency: 1.0       # 重新计算边界的频率 (Hz)
+    progress_timeout: 30.0       # 如果30秒内没取得进展，放弃当前边界换一个
+    potential_scale: 3.0         # 距离权重 (值越大，越倾向于探索附近的边界)
+    orientation_scale: 0.0       # 朝向权重
+    gain_scale: 1.0              # 收益权重 (值越大，越倾向于探索能看到更多未知区域的边界)
+    transform_tolerance: 0.3     # TF 延迟容忍度
+    min_frontier_size: 0.1       # 最小边界尺寸 (米)，太小的未知缝隙就不去钻了

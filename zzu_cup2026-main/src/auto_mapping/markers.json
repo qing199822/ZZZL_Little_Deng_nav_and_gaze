@@ -1,0 +1,22 @@
+{
+    "QR": [
+        {
+            "real_x_meters": 2.025,
+            "real_y_meters": 3.632
+        }
+    ],
+    "Baby": [
+        {
+            "real_x_meters": 4.475,
+            "real_y_meters": -2.348
+        },
+        {
+            "real_x_meters": 2.04,
+            "real_y_meters": 1.832
+        },
+        {
+            "real_x_meters": 1.43,
+            "real_y_meters": 3.027
+        }
+    ]
+}

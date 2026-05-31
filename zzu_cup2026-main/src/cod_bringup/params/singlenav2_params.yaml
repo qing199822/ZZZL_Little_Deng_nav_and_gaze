@@ -1,0 +1,549 @@
+bt_navigator:
+  ros__parameters:
+    use_sim_time: false
+    global_frame: map
+    robot_base_frame: base_link
+    odom_topic: /aft_mapped_to_init
+    bt_loop_duration: 10
+    timeout: 100
+    wait_for_service_timeout: 1000
+    #default_nav_to_pose_bt_xml: $(find-pkg-share nav2_bt_navigator)/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml
+    default_nav_to_pose_bt_xml: $(find-pkg-share cod_bringup)/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml
+    default_nav_through_poses_bt_xml: $(find-pkg-share cod_bringup)/behavior_trees/navigate_through_poses_w_replanning_and_recovery.xml
+
+    #default_nav_through_poses_bt_xml: $(find-pkg-share nav2_bt_navigator)/behavior_trees/navigate_through_poses_w_replanning_and_recovery.xml
+    plugin_lib_names:
+      - nav2_compute_path_to_pose_action_bt_node
+      - nav2_compute_path_through_poses_action_bt_node
+      - nav2_smooth_path_action_bt_node
+      - nav2_follow_path_action_bt_node
+      - nav2_spin_action_bt_node
+      - nav2_wait_action_bt_node
+      - nav2_assisted_teleop_action_bt_node
+      - nav2_back_up_action_bt_node
+      - nav2_drive_on_heading_bt_node
+      - nav2_clear_costmap_service_bt_node
+      - nav2_is_stuck_condition_bt_node
+      - nav2_goal_reached_condition_bt_node
+      - nav2_goal_updated_condition_bt_node
+      - nav2_globally_updated_goal_condition_bt_node
+      - nav2_is_path_valid_condition_bt_node
+      - nav2_initial_pose_received_condition_bt_node
+      - nav2_reinitialize_global_localization_service_bt_node
+      - nav2_rate_controller_bt_node
+      - nav2_distance_controller_bt_node
+      - nav2_speed_controller_bt_node
+      - nav2_truncate_path_action_bt_node
+      - nav2_truncate_path_local_action_bt_node
+      - nav2_goal_updater_node_bt_node
+      - nav2_recovery_node_bt_node
+      - nav2_pipeline_sequence_bt_node
+      - nav2_round_robin_node_bt_node
+      - nav2_transform_available_condition_bt_node
+      - nav2_time_expired_condition_bt_node
+      - nav2_path_expiring_timer_condition
+      - nav2_distance_traveled_condition_bt_node
+      - nav2_single_trigger_bt_node
+      - nav2_goal_updated_controller_bt_node
+      - nav2_is_battery_low_condition_bt_node
+      - nav2_navigate_through_poses_action_bt_node
+      - nav2_navigate_to_pose_action_bt_node
+      - nav2_remove_passed_goals_action_bt_node
+      - nav2_planner_selector_bt_node
+      - nav2_controller_selector_bt_node
+      - nav2_goal_checker_selector_bt_node
+      - nav2_controller_cancel_bt_node
+      - nav2_path_longer_on_approach_bt_node
+      - nav2_wait_cancel_bt_node
+      - nav2_spin_cancel_bt_node
+      - nav2_back_up_cancel_bt_node
+      - nav2_assisted_teleop_cancel_bt_node
+      - nav2_drive_on_heading_cancel_bt_node
+      - nav2_is_battery_charging_condition_bt_node
+# controller_server:
+#   ros__parameters:
+#     publish_critics_stats: True
+#     use_sim_time: False
+#     controller_frequency: 50.0
+#     min_x_velocity_threshold: 0.001
+#     min_y_velocity_threshold: 0.001
+#     min_theta_velocity_threshold: 0.001
+#     failure_tolerance: 0.3
+#     progress_checker_plugin: "progress_checker"
+#     goal_checker_plugins: ["general_goal_checker"] # "precise_goal_checker"
+#     controller_plugins: ["FollowPath"]
+#     progress_checker:
+#       plugin: "nav2_controller::SimpleProgressChecker"
+#       required_movement_radius: 0.1
+#       movement_time_allowance: 999.0
+#     general_goal_checker:
+#       stateful: False
+#       plugin: "nav2_controller::SimpleGoalChecker"
+#       xy_goal_tolerance: 0.2 
+#       path_length_tolerance: 0.5
+      
+# #     FollowPath:
+# #       # plugin: "goal_approach_controller::GoalApproachController"
+# #       plugin: "nav2_mppi_controller::MPPIController"
+# #       approach_distance: 2.5
+# #       approach_velocity: 0.2
+# #       direct_approach_distance: 2.0
+# #       direct_approach_kp: 3.0
+# #       time_steps: 80
+# #       model_dt: 0.03
+# #       batch_size: 1500
+
+# #       vx_std: 0.6
+# #       vy_std: 0.0
+# #       wz_std: 0.3
+
+# #       vx_max: 2.0
+# #       vy_max: 0.0
+# #       wz_max: 1.5
+
+# #       vx_min: -2.0
+# #       vy_min: -0.0
+# #       wz_min: -1.5
+
+# #       ax_max: 1.5
+# #       ay_max: 0.0
+# #       az_max: 1.5
+
+# #       ax_min: -1.5
+# #       ay_min: 0.0
+# #       az_min: -3.0
+
+# #       iteration_count: 1
+# #       prune_distance: 1.7
+# #       transform_tolerance: 0.1
+# #       temperature: 0.3
+# #       gamma: 0.015
+# #       motion_model: "DiffDrive"
+# #       visualize: false
+# #       reset_period: 0.03
+# #       TrajectoryVisualizer:
+# #         trajectory_step: 5
+# #         time_step: 3
+# #       # critics: ["ConstraintCritic", "CostCritic", "GoalCritic", "PathFollowCritic", "PathAlignCritic", "ObstaclesCritic"]
+
+# # # 【修改 1：把 GoalAngleCritic 加到列表里】
+# #       critics: ["ConstraintCritic", "CostCritic", "GoalCritic", "GoalAngleCritic", "PathFollowCritic", "PathAlignCritic", "ObstaclesCritic"]
+
+# #       # 【修改 2：在 GoalCritic 下面加上这段配置】
+# #       GoalAngleCritic:
+# #         enabled: true
+# #         cost_power: 1
+# #         cost_weight: 3.0    # 权重不用太大，能在最后时刻原地转圈对准就行
+
+# #       ConstraintCritic:
+# #         enabled: true
+# #         cost_power: 1
+# #         cost_weight: 4.0
+
+# #       GoalCritic:
+# #         enabled: true
+# #         cost_power: 1
+# #         cost_weight: 25.0
+# #         threshold_to_consider: 4.0
+        
+# #       ObstaclesCritic:
+# #         enabled: true
+# #         cost_power: 1
+# #         repulsion_weight: 1.5
+# #         critical_weight: 20.0
+# #         consider_footprint: false
+# #         collision_cost: 10000.0
+# #         collision_margin_distance: 0.2
+# #         near_goal_distance: 0.5
+
+# #       CostCritic:
+# #         enabled: true
+# #         cost_power: 1
+# #         cost_weight: 3.8
+# #         critical_cost: 253.0
+# #         consider_footprint: true
+# #         collision_cost: 1000000.0
+# #         near_goal_distance: 0.5
+# #         trajectory_point_step: 2
+
+# #       PathFollowCritic:
+# #         enabled: true
+# #         cost_power: 1
+# #         cost_weight: 5.0
+# #         offset_from_furthest: 8
+# #         threshold_to_consider: 1.0
+
+# #       PathAlignCritic:
+# #         enabled: true
+# #         cost_power: 1
+# #         cost_weight: 15.0
+# #         max_path_occupancy_ratio: 0.05
+# #         trajectory_point_step: 4
+# #         threshold_to_consider: 0.8
+# #         offset_from_furthest: 20
+# #         use_path_orientations: false
+
+
+#   FollowPath:
+#         plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+#         desired_linear_vel: 2.0              # 【速度】最高直线速度 2.0 m/s
+#         lookahead_dist: 3.0                  # 【视野】默认前瞻距离 1.0米
+#         min_lookahead_dist: 0.5              # 最小前瞻距离（低速时）
+#         max_lookahead_dist: 3.5              # 最大前瞻距离（高速时，必须大于 2.0m/s * 1.5s = 3.0m）
+#         lookahead_time: 1.5                  # 【关键】根据速度动态调整前瞻距离：看前方 1.5 秒的位置
+#         transform_tolerance: 0.1
+#         use_velocity_scaled_lookahead_dist: true  # 开启基于速度的动态前瞻（强烈建议）
+        
+#         # 履带车专属：弯道自动减速（防止履带打滑/脱带）
+#         use_regulated_linear_velocity_scaling: true # 开启曲率调速
+#         use_cost_regulated_linear_velocity_scaling: false # 遇到障碍物附近是否减速（可以先关掉，看纯运动学表现）
+#         regulated_linear_scaling_min_radius: 1.0    # 转弯半径小于 1.0 米时开始减速
+#         regulated_linear_scaling_min_speed: 0.3     # 弯道减速的最低下限，别低于这个速度
+        
+#         # 旋转相关
+#         use_rotate_to_heading: true         # 是否允许原地旋转对准后再走（履带车跑高速建议设为 false，直接画弧线走）
+#         allow_reversing: false               # 允许倒车吗？一般不建议
+        
+#         max_robot_pose_search_dist: 10.0     # 搜索路径点的最大距离
+#         use_interpolation: true              # 开启路径点插值，让轨迹更加丝滑
+controller_server:
+  ros__parameters:
+    use_sim_time: False
+    controller_frequency: 50.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.001
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugins: ["general_goal_checker"]
+    controller_plugins: ["FollowPath"]
+    
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.1
+      movement_time_allowance: 999.0
+      
+    general_goal_checker:
+      stateful: False
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.25
+      yaw_goal_tolerance: 6.28
+      v_xy_tolerance: 0.1             # 速度小于 0.1m/s 就认为车停了
+      v_yaw_tolerance: 0.2            # 角速度小于 0.2rad/s 就认为车停了 
+      path_length_tolerance: 0.5
+      
+    # FollowPath:
+    #   plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+    #   desired_linear_vel: 2.0
+      
+    #   # --- 原地掉头核心参数 ---
+    #   use_rotate_to_heading: true
+    #   rotate_to_heading_min_angle: 0.35    # 偏离路径约 20 度即触发原地掉头
+    #   rotate_to_heading_angular_vel: 2.0  # 原地旋转角速度 (2.0 rad/s，远超你要求的 0.5)
+    #   max_angular_accel: 5.0              # 转向角加速度，给最高，起步掉头极快
+      
+    #   # --- 高速灵敏度参数 ---
+    #   lookahead_dist: 0.6                 # 基础前瞻距离
+    #   min_lookahead_dist: 0.3             # 最小前瞻，决定掉头后的切入精度
+    #   max_lookahead_dist: 2.5             # 最大前瞻
+    #   lookahead_time: 0.5                 # 前瞻时间设短 (0.5s)，让车反应更贼
+    #   transform_tolerance: 0.1
+    #   use_velocity_scaled_lookahead_dist: true
+      
+    #   # --- 弯道与降速逻辑 ---
+    #   use_regulated_linear_velocity_scaling: true
+    #   regulated_linear_scaling_min_radius: 0.4    # 允许急转弯
+    #   regulated_linear_scaling_min_speed: 0.8     # 弯道保底速度不低于 0.8
+      
+    #   # --- 狭窄环境避障优化 ---
+    #   use_cost_regulated_linear_velocity_scaling: true
+    #   cost_scaling_dist: 0.3              # 离墙很近才减速
+    #   cost_scaling_gain: 1.0
+      
+    #   use_interpolation: true
+    #   allow_reversing: false
+    #   max_robot_pose_search_dist: 10.0
+
+    FollowPath:
+        plugin: "pb_omni_pid_pursuit_controller::OmniPidPursuitController"
+        
+        # ==========================================================
+        # 核心 1：履带车死区补偿 (必须根据实车测试值填写)
+        # ==========================================================
+        min_actuation_linear: 0.15  # 只要需要动，vx 瞬间跳到 0.52，略高于卡死阈值
+        min_actuation_angular: 0.25  # 原地旋转摩擦力更大，给 0.58 确保能转动
+        yaw_tolerance: 0.10          # 角度死区 (约 3 度)。在这个范围内不输出 vz，防止原地发抖
+        
+        # ==========================================================
+        # 核心 2：滞回状态机阈值
+        # ==========================================================
+        rotate_enter_thresh: 0.45    # 角度偏差 > 25度时，停止前进，开始原地自转
+        rotate_exit_thresh: 0.10     # 旋转到偏差 < 5.7度时，切换回边走边调模式
+        
+        # ==========================================================
+        # 核心 3：针对 1.2m 过道的动态前瞻点
+        # ==========================================================
+        lookahead_straight: 1.0      # 直道看得远，跑得稳 (1.2m ~ 1.5m)
+        lookahead_curve: 0.6        # 弯道看得近，转弯精准 (0.4m ~ 0.5m)
+        lookahead_time: 1.0          # 速度与距离的关联系数
+        
+        # ==========================================================
+        # 核心 4：微型 PID 参数 (因为有前馈，P 只要给一点点)
+        # ==========================================================
+        translation_kp: 1.5          # 重点：不要大！否则配合 0.5 的底座会产生弹射感
+        translation_ki: 0.0          # 履带车一般不需要积分，死区补偿已经解决了稳态误差
+        translation_kd: 0.3          # 适当给点 D，抑制起步瞬间的冲力
+        
+        rotation_kp: 1.25             # 重点：不要大！防止原地转弯到位时刹不住车
+        rotation_ki: 0.0
+        rotation_kd: 0.2             # 较大的 D 值能让原地旋转结束时极其干脆
+        
+        # ==========================================================
+        # 核心 5：物理限速与接近目标
+        # ==========================================================
+        v_linear_max: 0.5           # 物理极限线速度
+        v_linear_min: -0.5           # 允许小范围倒车 (用于某些异常情况)
+        v_angular_max: 2.5           # 原地旋转最大角速度
+        v_angular_min: -2.5
+        
+        min_approach_linear_velocity: 0.35      # 接近终点时的保底速度
+        approach_velocity_scaling_dist: 0.05    # 离终点 0.8m 开始缓慢减速
+        max_robot_pose_search_dist: 10.0
+        transform_tolerance: 0.1
+
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 20.0
+      publish_frequency: 20.0
+      global_frame: odom
+      robot_base_frame: base_link
+      use_sim_time: False
+      rolling_window: true
+      width: 10 
+      height: 10
+      resolution: 0.05
+      # robot_radius: 0.1
+      # footprint: "[ [0.1, 0.1], [0.1, -0.1], [-0.1, -0.1], [-0.1, 0.1] ]"
+      footprint: "[ [0.15, 0.1], [0.15, -0.1], [-0.15, -0.1], [-0.15, 0.1] ]"
+      footprint_padding: 0.00  
+      plugins: ["static_layer","obstacle_layer","inflation_layer"]
+      
+      # 【修正】删除了多余的重复定义，确保 subscribe_to_updates 生效
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
+        subscribe_to_updates: True
+        
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 3.0 # 关键修正！让代价快速衰减，形成清晰的"远离障碍物"梯度
+        inflation_radius: 0.25   # 高速下需要更早看到障碍物
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan_nav     # <=== 关键：直接订阅地形分析+降维后的绝对干净2D雷达数据
+          max_obstacle_height: 2.0  
+          min_obstacle_height: -0.5
+          clearing: True            
+          marking: True             
+          data_type: "LaserScan"    
+          inf_is_valid: True    
+          raytrace_max_range: 15.0  
+          raytrace_min_range: 0.15
+          obstacle_max_range: 14.5  
+          obstacle_min_range: 0.15
+          
+      always_send_full_costmap: True
+
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      width: 50
+      height: 50
+      update_frequency: 20.0      
+      publish_frequency: 20.0
+      global_frame: map
+      robot_base_frame: base_link
+      rolling_window: false      # <=== 【核心修改】必须是 false！这样才能记住长距离的墙壁，长距离规划才不会穿墙！
+      use_sim_time: False
+      # robot_radius: 0.1
+      # footprint: "[ [0.1, 0.1], [0.1, -0.1], [-0.1, -0.1], [-0.1, 0.1] ]"
+      # 在 local_costmap 和 global_costmap 节点下
+      footprint: "[ [0.15, 0.1], [0.15, -0.1], [-0.15, -0.1], [-0.15, 0.1] ]"
+      footprint_padding: 0.00
+      resolution: 0.05
+      track_unknown_space: true
+      
+      plugins: ["static_layer","obstacle_layer","inflation_layer"]
+      
+      # 【修正】删除了多余的重复定义，确保 subscribe_to_updates 生效
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
+        subscribe_to_updates: True
+        
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 3.0 # 关键修正！让代价快速衰减，形成清晰的"远离障碍物"梯度
+        inflation_radius: 0.5   # 高速下需要更早看到障碍物
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan_nav     # <=== 关键：直接订阅地形分析+降维后的绝对干净2D雷达数据
+          max_obstacle_height: 2.0  
+          min_obstacle_height: -0.5
+          clearing: True            
+          marking: True             
+          data_type: "LaserScan"    
+          inf_is_valid: True    
+          raytrace_max_range: 15.0  
+          raytrace_min_range: 0.15
+          obstacle_max_range: 14.5  
+          obstacle_min_range: 0.15
+          
+      always_send_full_costmap: True
+
+map_server:
+  ros__parameters:
+    use_sim_time: False
+    # Overridden in launch by the "map" launch configuration or provided default value.
+    # To use in yaml, remove the default "map" value in the tb3_simulation_launch.py file & provide full path to map below.
+    yaml_filename: "/home/hjh/cod_-rm2026_-navigation/src/cod_bringup/maps/rmul26.yaml"
+
+map_saver:
+  ros__parameters:
+    use_sim_time: False
+    save_map_timeout: 5.0
+    free_thresh_default: 0.25
+    occupied_thresh_default: 0.65
+    map_subscribe_transient_local: True
+
+planner_server:
+  ros__parameters:
+    use_sim_time: false
+    expected_planner_frequency: 10.0
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_smac_planner/SmacPlanner2D"
+      tolerance: 0.5                      # 如果无法到达精确位置的规划容差，单位：米
+      allow_unknown: true                 # 允许在未知空间中行驶
+      downsample_costmap: false           # 是否对地图进行下采样
+      downsampling_factor: 1              # 代价地图层分辨率的倍数 (e.g. 2 on a 5cm costmap would be 10cm)
+      max_iterations: 1000000             # 搜索的最大总迭代次数（如果无法到达），设置为-1以禁用
+      max_on_approach_iterations: 1000    # 一旦在容差范围内，尝试到达目标的最大迭代次数
+      max_planning_time: 4.5              # 规划、平滑和上采样的最大时间（秒）。将根据规划后的剩余时间缩放最大平滑和上采样时间。
+      cost_travel_multiplier: 4.0         # For 2D: 应用于搜索的代价乘数，以避开高代价区域。较大的值将更精确地放置在通道的中心（如果存在非“FREE”代价势场），但计算时间稍长。为了优化速度，1.0是合理的值。合理的折衷值是2.0。0.0的值有效地禁用避开障碍物的功能，像一个简单的二进制搜索A*。
+      motion_model_for_search: "DUBIN"    # For Hybrid Dubin, Redds-Shepp
+      angle_quantization_bins: 72         # For Hybrid nodes: 搜索的角度桶数，对于2D节点必须为1（无角度搜索）
+      analytic_expansion_ratio: 3.5       # For Hybrid/Lattice nodes: 在搜索过程中尝试解析扩展的比例，用于最终接近。
+      analytic_expansion_max_length: 3.0  # For Hybrid/Lattice nodes: 解析扩展被认为有效的最大长度，以防止不安全的捷径（单位：米）。这应该与最小转弯半径成比例，不应小于最小半径的4-5倍。
+      minimum_turning_radius: 0.05        # For Hybrid/Lattice nodes: 路径/车辆的最小转弯半径，单位：米
+      retrospective_penalty: 0.025        # For Hybrid/Lattice nodes: 优先考虑路径上较晚的机动而不是较早的机动。节省搜索时间，因为较早的节点不会被扩展，直到有必要。必须 >= 0.0且 <= 1.0
+      reverse_penalty: 1.0                # For Reeds-Shepp model: 应用于倒车的惩罚，必须 >= 1
+      change_penalty: 0.0                 # For Hybrid nodes: 应用于改变方向的惩罚，必须 >= 0
+      non_straight_penalty: 0.0          # For Hybrid nodes: 应用于非直线运动的惩罚，必须 >= 1
+      cost_penalty: 2.0                   # For Hybrid nodes: 在将更高代价区域添加到障碍物地图动态规划距离扩展启发式时应用的惩罚。这将驱动机器人更靠近通道的中心。1.3 - 3.5 之间的值是合理的。
+      rotation_penalty: 5.0               # For Lattice node: 仅在使用包含原地旋转原语的最小控制集时应用于纯原地旋转命令的惩罚。除非严格必要用于避开障碍物，否则应始终设置足够高的权重，以避免此操作，否则可能会在路径中频繁出现不连续的情况，要求机器人原地旋转以节省路径距离。
+      lookup_table_size: 20.0             # For Hybrid nodes: 缓存的dubin/reeds-sheep距离窗口的大小，单位：米。
+      cache_obstacle_heuristic: True      # For Hybrid nodes: 在同一目标位置的后续重新规划之间缓存障碍物地图动态规划距离扩展启发式。如果代价地图基本静态，则显著加快重新规划性能（40倍）。
+      allow_reverse_expansion: True      # For Lattice node: 是否在前向原语或反向扩展状态格子图中扩展，将使每一步的分支因子加倍。
+      smooth_path: True                   # For Lattice/Hybrid nodes: 是否平滑路径，对于2D节点始终为 true。
+      smoother:
+        max_iterations: 10000
+        w_smooth: 0.4
+        w_data: 0.1
+        tolerance: 1.0e-10
+        do_refinement: true
+
+smoother_server:
+  ros__parameters:
+    costmap_topic: global_costmap/costmap_raw
+    footprint_topic: global_costmap/published_footprint
+    robot_base_frame: base_link
+    transform_tolerance: 0.1
+    smoother_plugins: ["savitzky_golay_smoother"]
+    savitzky_golay_smoother:
+      plugin: "nav2_smoother::SavitzkyGolaySmoother"
+      window_size: 7
+      poly_order: 3
+      do_refinement: True
+      refinement_num: 2
+      enforce_path_inversion: True
+
+behavior_server:
+  ros__parameters:
+    use_sim_time: false
+    local_costmap_topic: local_costmap/costmap_raw
+    global_costmap_topic: global_costmap/costmap_raw
+    local_footprint_topic: local_costmap/published_footprint
+    global_footprint_topic: global_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "assisted_teleop", "wait"]
+    spin:
+        plugin: "nav2_behaviors/Spin"
+    backup:
+        plugin: "pb_nav2_behaviors/BackUpFreeSpace"
+    drive_on_heading:
+        plugin: "nav2_behaviors/DriveOnHeading"
+    wait:
+        plugin: "nav2_behaviors/Wait"
+    assisted_teleop:
+        plugin: "nav2_behaviors/AssistedTeleop"
+    local_frame: odom
+    global_frame: map
+    robot_base_frame: base_link
+    transform_tolerance: 0.1
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 1.0
+    min_rotational_vel: 0.4
+    rotational_acc_lim: 3.2
+    # params for pb_nav2_behaviors/BackUpFreeSpace
+    robot_radius: 0.1
+    max_radius: 3.5
+    service_name: "global_costmap/get_costmap"
+    free_threshold: 5
+    visualize: True
+
+robot_state_publisher:
+  ros__parameters:
+    use_sim_time: False
+
+waypoint_follower:
+  ros__parameters:
+    use_sim_time: False
+    loop_rate: 20
+    stop_on_failure: false
+    waypoint_task_executor_plugin: "wait_at_waypoint"
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: True
+      waypoint_pause_duration: 200
+
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: False
+    smoothing_frequency: 30.0
+    scale_velocities: False
+    feedback: "OPEN_LOOP"
+    
+    # 限制参数 [vx, vy, az]
+    max_velocity: [0.4, 0.0, 1.2]     # 允许最高 3.0 rad/s 的物理输出
+    min_velocity: [-0.5, 0.0, -3.0]
+    deadband_velocity: [0.08, 0.0, 0.20]
+    velocity_timeout: 1.0
+    
+    # 加速度必须给大，履带车才会有“弹射”起步和瞬间转身的感觉
+    max_accel: [0.15, 0.0, 0.8]  # 极其平缓的起步
+    max_decel: [-1.5, 0.0, -2.0] # 减速可以稍快一点防止撞墙
+    
+    odom_topic: "/aft_mapped_to_init"
+    odom_duration: 0.1

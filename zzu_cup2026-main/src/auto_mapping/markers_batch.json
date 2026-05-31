@@ -1,0 +1,46 @@
+{
+    "QR": [
+        {
+            "real_x_meters": 0.866,
+            "real_y_meters": 4.132
+        },
+        {
+            "real_x_meters": 5.12,
+            "real_y_meters": -2.433
+        },
+        {
+            "real_x_meters": 3.035,
+            "real_y_meters": -4.25
+        },
+        {
+            "real_x_meters": 5.735,
+            "real_y_meters": -4.228
+        },
+        {
+            "real_x_meters": 3.92,
+            "real_y_meters": -2.443
+        }
+    ],
+    "Baby": [
+        {
+            "real_x_meters": 1.468,
+            "real_y_meters": 3.837
+        },
+        {
+            "real_x_meters": 2.686,
+            "real_y_meters": 1.747
+        },
+        {
+            "real_x_meters": 1.206,
+            "real_y_meters": -0.665
+        },
+        {
+            "real_x_meters": 7.525,
+            "real_y_meters": -3.013
+        },
+        {
+            "real_x_meters": 6.335,
+            "real_y_meters": -4.223
+        }
+    ]
+}
